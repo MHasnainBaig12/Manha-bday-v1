@@ -1,0 +1,555 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Manha✨ 🎉</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #a8e6ff, #d4f1ff, #b3e5ff, #82d4ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Starry background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Floating emojis */
+        .emojis-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: floatEmoji 8s infinite ease-in-out;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 5px rgba(0,0,0,0.1));
+        }
+
+        @keyframes floatEmoji {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(-5deg); }
+            25% { transform: translateY(-20px) translateX(5px) rotate(5deg); }
+            50% { transform: translateY(-40px) translateX(-5px) rotate(-5deg); }
+            75% { transform: translateY(-60px) translateX(3px) rotate(3deg); }
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #4CAF50;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .heading {
+            font-size: 3rem;
+            color: #0077cc;
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.8),
+                0 0 20px rgba(255, 255, 255, 0.6);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .subheading {
+            font-size: 1.5rem;
+            color: #005599;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            z-index: 2;
+            font-weight: bold;
+        }
+
+        .cake-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 2;
+            margin-bottom: 2rem;
+        }
+
+        .cake {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .cake:hover {
+            transform: perspective(1000px) rotateX(5deg) scale(1.05);
+        }
+
+        .layer {
+            position: absolute;
+            width: 100%;
+            background: linear-gradient(to right, #ffcc80, #ffb74d);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+        }
+
+        .layer-1 {
+            height: 80px;
+            bottom: 0;
+            width: 250px;
+        }
+
+        .layer-2 {
+            height: 70px;
+            bottom: 80px;
+            width: 220px;
+            left: 15px;
+            background: linear-gradient(to right, #ffb74d, #ffa726);
+        }
+
+        .layer-3 {
+            height: 60px;
+            bottom: 150px;
+            width: 190px;
+            left: 30px;
+            background: linear-gradient(to right, #ffa726, #ff9800);
+        }
+
+        .frosting {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            top: -15px;
+        }
+
+        .candle {
+            position: absolute;
+            width: 20px;
+            height: 60px;
+            background: linear-gradient(to right, #4fc3f7, #29b6f6);
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+            z-index: 10;
+        }
+
+        .flame {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(to bottom, #ffeb3b, #ffc107);
+            border-radius: 50% 50% 20% 20%;
+            top: -25px;
+            animation: flicker 1s infinite;
+            filter: drop-shadow(0 0 10px #ffeb3b);
+        }
+
+        .ribbon {
+            position: fixed;
+            width: 15px;
+            height: 50px;
+            top: -50px;
+            border-radius: 5px;
+            animation: ribbonFall 3s linear forwards;
+        }
+
+        @keyframes ribbonFall {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); }
+            50% { transform: translateY(50vh) rotate(180deg) translateX(100px); }
+            100% { transform: translateY(100vh) rotate(360deg) translateX(-100px); }
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.9); opacity: 0.8; }
+        }
+
+        .next-page-button {
+            position: fixed;
+            bottom: 40px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #42a5f5, #1976d2);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(25, 118, 210, 0.5),
+                        0 0 30px rgba(25, 118, 210, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+
+        .next-page-button::after {
+            content: '🎁';
+            font-size: 1.4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .next-page-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 20px rgba(25, 118, 210, 0.6),
+                        0 0 40px rgba(25, 118, 210, 0.4);
+            background: linear-gradient(45deg, #1976d2, #42a5f5);
+        }
+
+        .next-page-button:hover::after {
+            transform: translateX(5px) rotate(10deg);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .next-page-button.show {
+            opacity: 1;
+            transform: translateY(0);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(1px);
+            animation: sparkleFade 1s forwards;
+        }
+
+        @keyframes sparkleFade {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.5); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Mobile responsive adjustments */
+        @media (max-width: 768px) {
+            .heading {
+                font-size: 2.2rem;
+            }
+            .subheading {
+                font-size: 1.2rem;
+            }
+            .cake-container {
+                width: 250px;
+                height: 250px;
+            }
+            .layer-1 {
+                width: 220px;
+                height: 70px;
+            }
+            .layer-2 {
+                width: 190px;
+                height: 60px;
+                bottom: 70px;
+                left: 15px;
+            }
+            .layer-3 {
+                width: 160px;
+                height: 50px;
+                bottom: 130px;
+                left: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Starry background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Floating emojis -->
+    <div class="emojis-container" id="emojisContainer"></div>
+    
+    <!-- Confetti -->
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <h1 class="heading">Happy Birthday Manha✨ 🎂</h1>
+    <p class="subheading">Click the cake to celebrate!</p>
+    
+    <div class="cake-container">
+        <div class="cake">
+            <div class="layer layer-1">
+                <div class="frosting"></div>
+                <div class="frosting" style="left: 40px"></div>
+                <div class="frosting" style="right: 40px"></div>
+            </div>
+            <div class="layer layer-2">
+                <div class="frosting"></div>
+                <div class="frosting" style="left: 35px"></div>
+                <div class="frosting" style="right: 35px"></div>
+            </div>
+            <div class="layer layer-3">
+                <div class="frosting"></div>
+                <div class="frosting" style="left: 30px"></div>
+                <div class="frosting" style="right: 30px"></div>
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <button class="next-page-button">See Your Surprise</button>
+
+    <script>
+        // Create stars for the background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Random properties
+                const size = Math.random() * 2 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = Math.random() * 5 + 3;
+                const delay = Math.random() * 5;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${posX}%`;
+                star.style.top = `${posY}%`;
+                star.style.setProperty('--duration', `${duration}s`);
+                star.style.setProperty('--delay', `${delay}s`);
+                
+                // Make some stars brighter
+                if (Math.random() > 0.7) {
+                    star.style.boxShadow = `0 0 ${size * 3}px ${size / 2}px rgba(255, 255, 255, 0.7)`;
+                }
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create floating emojis
+        function createEmojis() {
+            const emojisContainer = document.getElementById('emojisContainer');
+            const emojiCount = 12;
+            const emojiSymbols = ['🎉', '🎊', '🎈', '🎁', '🍰', '🍭', '🍫', '🥳', '✨', '🎂', '🍩', '🍦'];
+            
+            for (let i = 0; i < emojiCount; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji';
+                emoji.innerHTML = emojiSymbols[Math.floor(Math.random() * emojiSymbols.length)];
+                emoji.style.left = `${Math.random() * 100}%`;
+                emoji.style.top = `${Math.random() * 100}%`;
+                emoji.style.fontSize = `${20 + Math.random() * 20}px`;
+                emoji.style.animationDuration = `${6 + Math.random() * 4}s`;
+                emoji.style.animationDelay = `-${Math.random() * 8}s`;
+                emojisContainer.appendChild(emoji);
+            }
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confettiContainer');
+            const confettiCount = 30;
+            const colors = ['#4CAF50', '#2196F3', '#FFC107', '#FF5722', '#9C27B0', '#00BCD4'];
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.animationDuration = `${5 + Math.random() * 5}s`;
+                confetti.style.animationDelay = `-${Math.random() * 10}s`;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.width = `${10 + Math.random() * 10}px`;
+                confetti.style.height = `${10 + Math.random() * 10}px`;
+                confettiContainer.appendChild(confetti);
+            }
+        }
+
+        // Original cake celebration code
+        const cake = document.querySelector('.cake-container');
+        const candle = document.querySelector('.candle');
+        const flame = document.querySelector('.flame');
+        let isClicked = false;
+
+        const ribbonColors = [
+            '#4CAF50', '#2196F3', '#FFC107', '#FF5722', 
+            '#9C27B0', '#00BCD4', '#FF9800', '#3F51B5'
+        ];
+
+        function createRibbon() {
+            const ribbon = document.createElement('div');
+            ribbon.className = 'ribbon';
+            ribbon.style.left = `${Math.random() * window.innerWidth}px`;
+            ribbon.style.backgroundColor = ribbonColors[Math.floor(Math.random() * ribbonColors.length)];
+            document.body.appendChild(ribbon);
+            ribbon.addEventListener('animationend', () => ribbon.remove());
+        }
+
+        function createSparkles(x, y) {
+            for (let i = 0; i < 15; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = `${x + (Math.random() - 0.5) * 100}px`;
+                sparkle.style.top = `${y + (Math.random() - 0.5) * 100}px`;
+                sparkle.style.animationDelay = `${i * 0.05}s`;
+                document.body.appendChild(sparkle);
+                sparkle.addEventListener('animationend', () => sparkle.remove());
+            }
+        }
+
+        function startCelebration() {
+            if (isClicked) return;
+            isClicked = true;
+
+            // Create initial sparkles
+            const rect = cake.getBoundingClientRect();
+            createSparkles(rect.left + rect.width/2, rect.top + rect.height/2);
+
+            gsap.to(candle, {
+                opacity: 0,
+                y: -20,
+                duration: 1,
+                ease: "power2.out",
+                onComplete: () => candle.remove()
+            });
+
+            const ribbonInterval = setInterval(() => {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(createRibbon, i * 100);
+                }
+            }, 200);
+
+            // Create more sparkles periodically
+            const sparkleInterval = setInterval(() => {
+                createSparkles(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight
+                );
+            }, 300);
+
+            setTimeout(() => {
+                document.querySelector('.next-page-button').classList.add('show');
+            }, 2000);
+
+            setTimeout(() => {
+                clearInterval(ribbonInterval);
+                clearInterval(sparkleInterval);
+            }, 5000);
+        }
+
+        // Event listeners
+        window.addEventListener('load', () => {
+            createStars();
+            createEmojis();
+            createConfetti();
+        });
+        
+        cake.addEventListener('click', startCelebration);
+        
+        document.querySelector('.next-page-button').addEventListener('click', () => {
+            // Create a final burst of sparkles
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createSparkles(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }, i * 100);
+            }
+            
+            setTimeout(() => {
+                window.location.href = 'Final.html';
+            }, 800);
+        });
+    </script>
+</body>
+</html>

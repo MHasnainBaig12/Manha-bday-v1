@@ -1,0 +1,673 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Special Birthday Wish for Manha✨</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #d6336c, #c2255c, #ad1d4e, #9b1642, #8a0f37);
+            background-size: 300% 300%;
+            animation: gradient 15s ease infinite;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            color: #ffffff;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Moon styling - changed to dark pink orb */
+        .moon {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #ff6b9daa;
+            top: 10%;
+            right: 15%;
+            z-index: 0;
+            filter: brightness(1.1);
+        }
+
+        /* Cloud styling */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            filter: blur(8px);
+            z-index: 1;
+            animation: cloudMove linear infinite;
+        }
+
+        @keyframes cloudMove {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        /* Stars styling */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+            pointer-events: none;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .glass-container {
+            background: rgba(214, 51, 108, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 182, 193, 0.5);
+            border-radius: 25px;
+            box-shadow: 0 8px 32px 0 rgba(214, 51, 108, 0.4),
+                        inset 0 0 20px rgba(255, 182, 193, 0.4);
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            margin-top: 120px;
+        }
+
+        .glass-container:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                to right, 
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 182, 193, 0.5) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            transition: all 0.7s ease;
+        }
+
+        .glass-container:hover:before {
+            animation: shine 1.5s;
+        }
+
+        @keyframes shine {
+            100% {
+                left: 125%;
+            }
+        }
+
+        .message {
+            font-size: 1.8rem;
+            color: #ffffff;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .hidden {
+            opacity: 0;
+            position: absolute;
+        }
+
+        .enter-button {
+            margin-top: 2rem;
+            background: linear-gradient(45deg, #d6336c, #ff6b9d);
+            color: white;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(214, 51, 108, 0.6),
+                        0 0 10px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            z-index: 10;
+        }
+
+        .enter-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 7px 20px rgba(214, 51, 108, 0.8),
+                        0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .decoration {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 182, 193, 0.3);
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.4);
+            animation: bubbleFloat 15s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes bubbleFloat {
+            0% { transform: translateY(100vh) scale(0.3); opacity: 0.3; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        .side-decoration {
+            position: absolute;
+            height: 100vh;
+            width: 100px;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            padding: 2rem 0;
+            z-index: 1;
+        }
+
+        .side-decoration.left {
+            left: 0;
+        }
+
+        .side-decoration.right {
+            right: 0;
+        }
+
+        .side-item {
+            font-size: 2rem;
+            animation: sideBounce 3s ease-in-out infinite;
+            animation-delay: calc(var(--delay) * 1s);
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+            color: #ffffff;
+        }
+
+        @keyframes sideBounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
+        .gif-container {
+            margin-top: 2rem;
+            width: 90%;
+            max-width: 350px;
+            height: 200px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3),
+                        0 0 15px rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            position: relative;
+            z-index: 5;
+        }
+
+        .gif-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .top-emoji {
+            position: absolute;
+            top: 20px;
+            font-size: 2rem;
+            animation: topEmojiFloat 4s ease-in-out infinite;
+            z-index: 1;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+            color: #ffffff;
+        }
+
+        @keyframes topEmojiFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        /* Mobile responsive adjustments */
+        @media (max-width: 768px) {
+            .side-decoration {
+                width: 50px;
+            }
+            
+            .side-item {
+                font-size: 1.5rem;
+            }
+            
+            .glass-container {
+                padding: 1.5rem;
+                margin-top: 80px;
+            }
+            
+            .message {
+                font-size: 1.4rem;
+            }
+            
+            .gif-container {
+                height: 150px;
+            }
+            
+            .top-emoji {
+                font-size: 1.5rem;
+            }
+            
+            .moon {
+                width: 70px;
+                height: 70px;
+                right: 10%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .side-decoration {
+                width: 30px;
+            }
+            
+            .side-item {
+                font-size: 1rem;
+            }
+            
+            .message {
+                font-size: 1.2rem;
+            }
+            
+            .moon {
+                width: 50px;
+                height: 50px;
+                right: 5%;
+            }
+            
+            .glass-container {
+                margin-top: 60px;
+            }
+        }
+    </style>
+</head>
+<body class="px-4">
+    <!-- Moon (now dark pink orb) -->
+    <div class="moon"></div>
+    
+    <!-- Clouds Container -->
+    <div id="clouds-container"></div>
+    
+    <!-- Stars Container -->
+    <div id="stars-container"></div>
+
+    <!-- Top floating emojis -->
+    <span class="top-emoji" style="left: 15%;">🍩</span>
+    <span class="top-emoji" style="left: 35%;">🎂</span>
+    <span class="top-emoji" style="left: 65%;">🍫</span>
+    <span class="top-emoji" style="left: 85%;"> 🎊</span>
+
+    <!-- Side decorations - left -->
+    <div class="side-decoration left">
+        <span class="side-item" style="--delay: 0.2;">🌈</span>
+        <span class="side-item" style="--delay: 0.5;">🌹</span>
+        <span class="side-item" style="--delay: 0.8;">🎁</span>
+        <span class="side-item" style="--delay: 1.1;">✨</span>
+        <span class="side-item" style="--delay: 1.4;">💗</span>
+    </div>
+
+    <!-- Side decorations - right -->
+    <div class="side-decoration right">
+        <span class="side-item" style="--delay: 0.3;">💫</span>
+        <span class="side-item" style="--delay: 0.6;">🍰</span>
+        <span class="side-item" style="--delay: 0.9;">✨</span>
+        <span class="side-item" style="--delay: 1.2;">🌸</span>
+        <span class="side-item" style="--delay: 1.5;">🔥</span>
+    </div>
+
+    <!-- Decorative elements -->
+    <div id="decorations"></div>
+
+    <!-- Main container -->
+    <div class="glass-container floating" id="messageContainer">
+        <p class="message" id="initialMessage">✨ I have something for you Manha✨.. 💫</p>
+        <p class="message hidden" id="secondMessage">🥺 It's a special day for you!... 🌟</p>
+    </div>
+
+    <button class="enter-button" id="enterButton">
+        <span>✨</span>
+        <span>lets make this day special</span>
+        <span>🌟</span>
+    </button>
+
+    <!-- GIF container -->
+    <div class="gif-container" id="gifContainer">
+        <img src="./gif_1.gif" alt="Birthday celebration" class="gif-placeholder" id="gifPlaceholder">
+    </div>
+
+    <script>
+        // Create decorative elements
+        function createDecorations() {
+            const decorationsContainer = document.getElementById('decorations');
+            
+            // Create floating bubbles
+            for (let i = 0; i < 20; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                // Random properties
+                const size = Math.random() * 60 + 20;
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 10 + 10;
+                
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${posX}%`;
+                bubble.style.animationDuration = `${duration}s`;
+                bubble.style.animationDelay = `${delay}s`;
+                
+                decorationsContainer.appendChild(bubble);
+            }
+        }
+
+        // Create twinkling stars
+        function createStars(count = 100, container = document.getElementById('stars-container')) {
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random properties
+                const size = Math.random() * 3 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = Math.random() * 5 + 3;
+                const delay = Math.random() * 5;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${posX}%`;
+                star.style.top = `${posY}%`;
+                star.style.setProperty('--duration', `${duration}s`);
+                star.style.setProperty('--delay', `${delay}s`);
+                
+                // Make some stars brighter
+                if (Math.random() > 0.7) {
+                    star.style.boxShadow = `0 0 ${size * 2}px ${size / 2}px rgba(255, 255, 255, 0.7)`;
+                }
+                
+                container.appendChild(star);
+            }
+        }
+
+        // Create floating clouds
+        function createClouds() {
+            const cloudsContainer = document.getElementById('clouds-container');
+            const cloudCount = 6;
+            
+            for (let i = 0; i < cloudCount; i++) {
+                const cloud = document.createElement('div');
+                cloud.classList.add('cloud');
+                
+                // Random properties
+                const width = Math.random() * 200 + 100;
+                const height = width * 0.6;
+                const posY = Math.random() * 30 + 5;
+                const duration = Math.random() * 60 + 60;
+                const delay = Math.random() * -60;
+                const opacity = Math.random() * 0.2 + 0.1;
+                
+                cloud.style.width = `${width}px`;
+                cloud.style.height = `${height}px`;
+                cloud.style.left = `${Math.random() * -200}px`;
+                cloud.style.top = `${posY}%`;
+                cloud.style.animationDuration = `${duration}s`;
+                cloud.style.animationDelay = `${delay}s`;
+                cloud.style.opacity = opacity;
+                
+                cloudsContainer.appendChild(cloud);
+            }
+        }
+
+        // Function to generate stars around the clicked position
+        function generateStarsAtPosition(x, y, count = 20) {
+            const starsContainer = document.createElement('div');
+            starsContainer.style.position = 'absolute';
+            starsContainer.style.left = '0';
+            starsContainer.style.top = '0';
+            starsContainer.style.width = '100%';
+            starsContainer.style.height = '100%';
+            starsContainer.style.pointerEvents = 'none';
+            document.body.appendChild(starsContainer);
+            
+            // Create stars in a circular pattern around the click position
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Calculate position in a circle around the click
+                const angle = (i / count) * Math.PI * 2;
+                const radius = 50 + Math.random() * 50;
+                const starX = x + Math.cos(angle) * radius;
+                const starY = y + Math.sin(angle) * radius;
+                
+                const size = Math.random() * 4 + 2;
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 2;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${starX}px`;
+                star.style.top = `${starY}px`;
+                star.style.setProperty('--duration', `${duration}s`);
+                star.style.setProperty('--delay', `${delay}s`);
+                star.style.boxShadow = `0 0 ${size * 2}px ${size / 2}px rgba(255, 255, 255, 0.7)`;
+                
+                starsContainer.appendChild(star);
+                
+                // Animate the star outward
+                gsap.to(star, {
+                    x: Math.cos(angle) * 100,
+                    y: Math.sin(angle) * 100,
+                    opacity: 0,
+                    duration: 2,
+                    ease: "power1.out",
+                    onComplete: () => {
+                        star.remove();
+                        if (i === count - 1) {
+                            starsContainer.remove();
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize elements
+        document.addEventListener('DOMContentLoaded', () => {
+            createDecorations();
+            createStars();
+            createClouds();
+            
+            const messageContainer = document.getElementById('messageContainer');
+            const initialMessage = document.getElementById('initialMessage');
+            const secondMessage = document.getElementById('secondMessage');
+            const enterButton = document.getElementById('enterButton');
+            const gifContainer = document.getElementById('gifContainer');
+            
+            // Click handler for container - now generates stars
+            messageContainer.addEventListener('click', (e) => {
+                // Get click position
+                const rect = messageContainer.getBoundingClientRect();
+                const x = e.clientX;
+                const y = e.clientY;
+                
+                // Generate stars at click position
+                generateStarsAtPosition(x, y, 30);
+                
+                // Transition messages with GSAP
+                if (!initialMessage.classList.contains('hidden')) {
+                    gsap.to(initialMessage, {
+                        opacity: 0,
+                        y: -20,
+                        duration: 0.5,
+                        onComplete: () => {
+                            initialMessage.classList.add('hidden');
+                            secondMessage.classList.remove('hidden');
+                            gsap.fromTo(secondMessage, 
+                                {opacity: 0, y: 20},
+                                {opacity: 1, y: 0, duration: 0.5}
+                            );
+                            
+                            // Show the enter button
+                            gsap.to(enterButton, {
+                                opacity: 1,
+                                y: 0,
+                                duration: 0.8,
+                                delay: 0.3
+                            });
+                            
+                            // Show the GIF container
+                            gsap.to(gifContainer, {
+                                opacity: 1,
+                                y: 0,
+                                duration: 0.8,
+                                delay: 0.5
+                            });
+                        }
+                    });
+                }
+                
+                // Create hearts animation
+                createHearts();
+            });
+            
+            // Heartbeat animation for button
+            enterButton.addEventListener('mouseenter', () => {
+                gsap.to(enterButton, {
+                    scale: 1.05,
+                    duration: 0.3,
+                    repeat: 1,
+                    yoyo: true
+                });
+            });
+            
+            // Create hearts effect
+            function createHearts() {
+                const emojis = ['❤️', '🌟', '💕', '💓', '💗', '💘', '🌟'];
+                
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+                        heart.innerHTML = randomEmoji;
+                        heart.classList.add('heart');
+                        heart.style.fontSize = `${Math.random() * 20 + 10}px`;
+                        
+                        // Position around the container
+                        const containerRect = messageContainer.getBoundingClientRect();
+                        const startX = containerRect.x + Math.random() * containerRect.width;
+                        const startY = containerRect.y + containerRect.height;
+                        
+                        heart.style.left = `${startX}px`;
+                        heart.style.top = `${startY}px`;
+                        
+                        document.body.appendChild(heart);
+                        
+                        // Animate the heart
+                        gsap.to(heart, {
+                            y: -150 - Math.random() * 100,
+                            x: (Math.random() - 0.5) * 100,
+                            opacity: 0,
+                            rotation: Math.random() * 90 - 45,
+                            duration: 2 + Math.random() * 3,
+                            ease: "power1.out",
+                            onComplete: () => {
+                                heart.remove();
+                            }
+                        });
+                        
+                        gsap.to(heart, {
+                            scale: 0.5,
+                            duration: 2,
+                            ease: "power1.in"
+                        });
+                    }, i * 100);
+                }
+            }
+            
+            // Enter button click effect
+            enterButton.addEventListener('click', () => {
+                // You can redirect to the main birthday page here
+                window.location.href = "birthday-main.html";
+                
+                // For demonstration, we'll just add a celebratory effect
+                gsap.to(document.body, {
+                    backgroundColor: "#ff6b9d",
+                    duration: 0.5,
+                    yoyo: true,
+                    repeat: 1
+                });
+                
+                // Zoom effect on GIF
+                gsap.to(gifContainer, {
+                    scale: 1.1,
+                    duration: 0.5,
+                    yoyo: true,
+                    repeat: 1
+                });
+                
+                createHearts();
+            });
+            
+            // Initialize with hidden elements
+            gsap.set(enterButton, {opacity: 0, y: 20});
+            gsap.set(gifContainer, {opacity: 0, y: 20});
+        });
+    </script>
+</body>
+</html>
